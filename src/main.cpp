@@ -31,12 +31,33 @@ class $modify(SPLevelInfoLayer,LevelInfoLayer) {
         switchToScene(scene);
     }
 
+    void onCreditsButton(CCObject* target) {
+        FLAlertLayer::create(
+            "StartPos",
+            "test",
+            "OK"
+        )->show();
+    }
+
     bool init(GJGameLevel* level, bool challenge) {
         if (!LevelInfoLayer::init(level, challenge)) return false;
 
-        
-        if (level->m_demon.value() == 0) {return true;}
         auto currentLevelID = level->m_levelID.value();
+        std::string suggestedBy = "";
+        for (auto& n : SPlist["levels"]) {
+            auto copyID = n["spID"].asInt().unwrapOr(0);
+            if (copyID == currentLevelID) {suggestedBy = n["suggestedBy"].asString().unwrapOr("N/A");}
+        }
+        auto leftmenu = this->getChildByID("left-side-menu");
+        if (suggestedBy!="") {
+            auto creditsSprite = CircleButtonSprite::createWithSprite("spcredits.png"_spr, 1.0f, CircleBaseColor::Pink);
+            auto creditsButton = CCMenuItemSpriteExtra::create(creditsSprite,nullptr,this,menu_selector(SPLevelInfoLayer::onCreditsButton));
+            
+            leftmenu->addChild(creditsButton);
+            leftmenu->updateLayout();
+            return true;
+        }
+        if (level->m_demon.value() == 0) {return true;}
         bool hasSP = SPlist["levels"].contains(std::to_string(currentLevelID));
 
         //create sp button
@@ -44,10 +65,10 @@ class $modify(SPLevelInfoLayer,LevelInfoLayer) {
         auto SPbutton = CCMenuItemSpriteExtra::create(
             SPbuttonSprite, nullptr, this, menu_selector(SPLevelInfoLayer::onSPButton)
         );
+
         SPbutton->setEnabled(hasSP);
 
         //add sp button to the menu
-        auto leftmenu = this->getChildByID("left-side-menu");
         leftmenu->addChild(SPbutton);
         leftmenu->updateLayout();
         return true;
