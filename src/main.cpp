@@ -49,7 +49,10 @@ class $modify(SPLevelInfoLayer,LevelInfoLayer) {
         std::string suggestedBy = "";
         for (auto& n : SPlist["levels"]) {
             auto copyID = n["spID"].asInt().unwrapOr(0);
-            if (copyID == currentLevelID) {suggestedBy = n["suggestedBy"].asString().unwrapOr("N/A");}
+            if (copyID == currentLevelID) {
+                suggestedBy = n["suggestedBy"].asString().unwrapOr("N/A");
+                break;
+            }
         }
         auto leftmenu = this->getChildByID("left-side-menu");
         if (suggestedBy!="") {
