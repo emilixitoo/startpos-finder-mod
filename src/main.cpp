@@ -4,24 +4,23 @@
 using namespace geode::prelude;
 
 class $modify(SPLevelInfoLayer,LevelInfoLayer) {
-    //funciones
+    //functions
     void onSPButton(CCObject* target) {
-        FLAlertLayer::create(
-            "test",
-            "ola",
-            "ok"
-        )->show();
+        auto search = GJSearchObject::create(SearchType::Search,"153694628");
+        auto scene = LevelBrowserLayer::scene(search);
+        switchToScene(scene);
     }
 
-    //init
     bool init(GJGameLevel* level, bool challenge) {
         if (!LevelInfoLayer::init(level, challenge)) return false;
 
+        //create sp button
         auto SPbuttonSprite = CircleButtonSprite::createWithSprite("sp.png"_spr);
         auto SPbutton = CCMenuItemSpriteExtra::create(
             SPbuttonSprite, nullptr, this, menu_selector(SPLevelInfoLayer::onSPButton)
         );
 
+        //add sp button to the menu
         auto leftmenu = this->getChildByID("left-side-menu");
         leftmenu->addChild(SPbutton);
         leftmenu->updateLayout();
