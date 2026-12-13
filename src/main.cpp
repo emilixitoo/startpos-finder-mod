@@ -24,7 +24,7 @@ class $modify(SPLevelInfoLayer,LevelInfoLayer) {
     struct Fields {
         std::string suggestedBy;
     };
-    
+
     void onSPButton(CCObject* target) {
         auto currentLevelID = m_level->m_levelID.value();
         auto spID = SPlist["levels"][std::to_string(currentLevelID)]["spID"].asInt().unwrapOr(0);
