@@ -21,12 +21,10 @@ $on_mod(Loaded) {
 }
 
 class $modify(SPLevelInfoLayer,LevelInfoLayer) {
-    //fields
     struct Fields {
         std::string suggestedBy;
     };
-
-    //functions
+    
     void onSPButton(CCObject* target) {
         auto currentLevelID = m_level->m_levelID.value();
         auto spID = SPlist["levels"][std::to_string(currentLevelID)]["spID"].asInt().unwrapOr(0);
@@ -67,7 +65,6 @@ class $modify(SPLevelInfoLayer,LevelInfoLayer) {
         if (level->m_demon.value() == 0) {return true;}
         bool hasSP = SPlist["levels"].contains(std::to_string(currentLevelID));
 
-        //create sp button
         auto SPbuttonSprite = CircleButtonSprite::createWithSprite(hasSP ? "sp.png"_spr:"spoff.png"_spr, 1.0f, hasSP ? CircleBaseColor::Green:CircleBaseColor::Gray);
         auto SPbutton = CCMenuItemSpriteExtra::create(
             SPbuttonSprite, nullptr, this, menu_selector(SPLevelInfoLayer::onSPButton)
@@ -76,7 +73,6 @@ class $modify(SPLevelInfoLayer,LevelInfoLayer) {
 
         SPbutton->setEnabled(hasSP);
 
-        //add sp button to the menu
         leftmenu->addChild(SPbutton);
         leftmenu->updateLayout();
         return true;

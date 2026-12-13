@@ -10,7 +10,12 @@
 	"name": "StartPos Finder",
 	"version": "v1.0.0",
 	"developer": "Emilixito",
-	"description": "",
+	"description": "Easily find a 2.209 StartPos copy of a level",
+	"tags": ["enhancement", "online", "utility"],
+	"links": {
+	"source": "https://github.com/emilixitoo/startpos-finder-mod",
+	"community": "https://discord.gg/bYnU2q9jek"
+},
 	"resources": {
         "sprites": [
             "resources/*.png"
