@@ -58,7 +58,8 @@ class $modify(SPLevelInfoLayer,LevelInfoLayer) {
             m_fields->suggestedBy = suggestedBy;
             auto creditsSprite = CircleButtonSprite::createWithSprite("spcredits.png"_spr, 1.0f, CircleBaseColor::Pink);
             auto creditsButton = CCMenuItemSpriteExtra::create(creditsSprite,nullptr,this,menu_selector(SPLevelInfoLayer::onCreditsButton));
-            
+            creditsButton->setID("sp-credits-button"_spr);
+
             leftmenu->addChild(creditsButton);
             leftmenu->updateLayout();
             return true;
@@ -71,6 +72,7 @@ class $modify(SPLevelInfoLayer,LevelInfoLayer) {
         auto SPbutton = CCMenuItemSpriteExtra::create(
             SPbuttonSprite, nullptr, this, menu_selector(SPLevelInfoLayer::onSPButton)
         );
+        SPbutton->setID("sp-button"_spr);
 
         SPbutton->setEnabled(hasSP);
 
