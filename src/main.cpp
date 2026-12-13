@@ -10,8 +10,14 @@ void getSPList() {
     async::spawn(
         web::WebRequest().get("https://raw.githubusercontent.com/emilixitoo/startposcopyfinder/refs/heads/main/levels.json"),
         [](web::WebResponse res) {
-            SPlist = res.json().unwrapOr(matjson::Value());
-            log::info("sp list obtained! {} levels found", SPlist["levels"].size());
+            auto SpRdata = res.json().unwrapOr(matjson::Value());
+            if (!SpRdata.contains("levels")) {
+                log::error("couldnt download the sp list");
+                Notification::create("Couldn't download the StartPos list")->show();
+            } else {
+                SPlist = SpRdata;
+                log::info("sp list downloaded, {} levels found!", SPlist["levels"].size());
+            }
         }
     );
 }
@@ -27,7 +33,15 @@ class $modify(SPLevelInfoLayer,LevelInfoLayer) {
 
     void onSPButton(CCObject* target) {
         auto currentLevelID = m_level->m_levelID.value();
-        auto spID = SPlist["levels"][std::to_string(currentLevelID)]["spID"].asInt().unwrapOr(0);
+        auto lvIDString = std::to_string(currentLevelID);
+        if (!SPlist.contains("levels") || !SPlist["levels"].contains(lvIDString)) return;
+
+        auto& lvCInfo = SPlist["levels"][lvIDString];
+        if (!lvCInfo.contains("spID")) {
+            log::error("level {} info not found", lvIDString);
+            return;
+        }
+        auto spID = lvCInfo["spID"].asInt().unwrapOr(0);
 
         auto search = GJSearchObject::create(SearchType::Search,std::to_string(spID));
         auto scene = LevelBrowserLayer::scene(search);
@@ -44,10 +58,15 @@ class $modify(SPLevelInfoLayer,LevelInfoLayer) {
 
     bool init(GJGameLevel* level, bool challenge) {
         if (!LevelInfoLayer::init(level, challenge)) return false;
+        if (!SPlist.contains("levels")) return true;
 
         auto currentLevelID = level->m_levelID.value();
         std::string suggestedBy = "";
         for (auto& n : SPlist["levels"]) {
+            if (!n.contains("spID") || !n.contains("suggestedBy")) {
+                log::error("level {} info not found", n.getKey().value_or("NA"));
+                continue;
+            }
             auto copyID = n["spID"].asInt().unwrapOr(0);
             if (copyID == currentLevelID) {
                 suggestedBy = n["suggestedBy"].asString().unwrapOr("N/A");
@@ -55,6 +74,7 @@ class $modify(SPLevelInfoLayer,LevelInfoLayer) {
             }
         }
         auto leftmenu = this->getChildByID("left-side-menu");
+        if (!leftmenu) return true;
         if (suggestedBy!="") {
             m_fields->suggestedBy = suggestedBy;
             auto creditsSprite = CircleButtonSprite::createWithSprite("spcredits.png"_spr, 1.0f, CircleBaseColor::Pink);
