@@ -21,6 +21,11 @@ $on_mod(Loaded) {
 }
 
 class $modify(SPLevelInfoLayer,LevelInfoLayer) {
+    //fields
+    struct Fields {
+        std::string suggestedBy;
+    };
+
     //functions
     void onSPButton(CCObject* target) {
         auto currentLevelID = m_level->m_levelID.value();
@@ -34,7 +39,7 @@ class $modify(SPLevelInfoLayer,LevelInfoLayer) {
     void onCreditsButton(CCObject* target) {
         FLAlertLayer::create(
             "StartPos",
-            "test",
+            fmt::format("SP copy suggested by <cy>{}</c>",m_fields->suggestedBy),
             "OK"
         )->show();
     }
@@ -50,6 +55,7 @@ class $modify(SPLevelInfoLayer,LevelInfoLayer) {
         }
         auto leftmenu = this->getChildByID("left-side-menu");
         if (suggestedBy!="") {
+            m_fields->suggestedBy = suggestedBy;
             auto creditsSprite = CircleButtonSprite::createWithSprite("spcredits.png"_spr, 1.0f, CircleBaseColor::Pink);
             auto creditsButton = CCMenuItemSpriteExtra::create(creditsSprite,nullptr,this,menu_selector(SPLevelInfoLayer::onCreditsButton));
             
