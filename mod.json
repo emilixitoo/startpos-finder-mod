@@ -1,0 +1,22 @@
+{
+	"geode": "6.1.0",
+	"gd": {
+		"win": "2.2091",
+		"android": "2.2091",
+		"mac": "2.2091",
+		"ios": "2.2091"
+	},
+	"id": "emilixito.startpos-finder",
+	"name": "StartPos Finder",
+	"version": "v1.0.0",
+	"developer": "Emilixito",
+	"description": "",
+	"resources": {
+        "sprites": [
+            "resources/*.png"
+        ]
+    },
+	"dependencies": {
+		"geode.node-ids": ">=v1.23.3"
+	}
+}
