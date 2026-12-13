@@ -1,12 +1,32 @@
 #include <Geode/Geode.hpp>
 #include <Geode/modify/LevelInfoLayer.hpp>
+#include <Geode/utils/web.hpp>
 
 using namespace geode::prelude;
+
+matjson::Value SPlist;
+
+void getSPList() {
+    async::spawn(
+        web::WebRequest().get("https://raw.githubusercontent.com/emilixitoo/startposcopyfinder/refs/heads/main/levels.json"),
+        [](web::WebResponse res) {
+            SPlist = res.json().unwrapOr(matjson::Value());
+            log::info("sp list obtained! {} levels found", SPlist["levels"].size());
+        }
+    );
+}
+
+$on_mod(Loaded) {
+    getSPList();
+}
 
 class $modify(SPLevelInfoLayer,LevelInfoLayer) {
     //functions
     void onSPButton(CCObject* target) {
-        auto search = GJSearchObject::create(SearchType::Search,"153694628");
+        auto currentLevelID = m_level->m_levelID.value();
+        auto spID = SPlist["levels"][std::to_string(currentLevelID)]["spID"].asInt().unwrapOr(0);
+
+        auto search = GJSearchObject::create(SearchType::Search,std::to_string(spID));
         auto scene = LevelBrowserLayer::scene(search);
         switchToScene(scene);
     }
