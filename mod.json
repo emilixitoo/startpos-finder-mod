@@ -22,6 +22,12 @@
         ]
     },
 	"settings": {
+		"show-sp-list-button": {
+			"type": "bool",
+			"name": "Show StartPos list button",
+			"description": "Enables the button to see all StartPos copies on the search page",
+			"default": true
+		},
 		"refresh-sp-list": {
 			"type": "button",
 			"name": "Refresh SPs list",

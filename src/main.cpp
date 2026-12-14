@@ -16,9 +16,19 @@ void getSPList(bool sNotification) {
                 log::error("couldnt download the sp list");
                 Notification::create("Couldn't download the StartPos list")->show();
             } else {
+                int oldSize = SPlist.contains("levels") ? SPlist["levels"].size() : 0;
+                int newSize = SpRdata["levels"].size();
+                int diff = newSize-oldSize;
+
                 SPlist = SpRdata;
-                log::info("sp list downloaded, {} levels found!", SPlist["levels"].size());
-                if (sNotification) {Notification::create("StartPos list refreshed",NotificationIcon::Success)->show();}
+                log::info("sp list downloaded, {} levels found!", newSize);
+
+                if (sNotification) {
+                    std::string msg = "";
+                    if (diff > 0) msg = fmt::format(", {} added",diff);
+                    if (diff < 0) msg = fmt::format(", {} removed",-diff);
+                    Notification::create(fmt::format("StartPos list refreshed{}",msg),NotificationIcon::Success)->show();
+                }
             }
         }
     );
@@ -142,6 +152,7 @@ class $modify(SPLevelSearchLayer, LevelSearchLayer) {
 
     bool init(int type) {
         if (!LevelSearchLayer::init(type)) return false;
+        if (!Mod::get()->getSettingValue<bool>("show-sp-list-button")) return true;
 
         auto filtermenu = this->getChildByID("other-filter-menu");
         if (!filtermenu) return true;
