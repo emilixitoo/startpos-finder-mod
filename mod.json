@@ -21,6 +21,16 @@
             "resources/*.png"
         ]
     },
+	"settings": {
+		"refresh-sp-list": {
+			"type": "button",
+			"name": "Refresh SPs list",
+			"description": "Refresh the StartPos list without restarting the game",
+			"buttons": {
+				"refresh": "Refresh SPs list"
+			}
+		}
+	},
 	"dependencies": {
 		"geode.node-ids": ">=v1.23.3"
 	}

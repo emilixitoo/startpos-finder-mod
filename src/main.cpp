@@ -6,10 +6,10 @@ using namespace geode::prelude;
 
 matjson::Value SPlist;
 
-void getSPList() {
+void getSPList(bool sNotification) {
     async::spawn(
         web::WebRequest().get("https://raw.githubusercontent.com/emilixitoo/startposcopyfinder/refs/heads/main/levels.json"),
-        [](web::WebResponse res) {
+        [sNotification](web::WebResponse res) {
             auto SpRdata = res.json().unwrapOr(matjson::Value());
             if (!SpRdata.contains("levels")) {
                 log::error("couldnt download the sp list");
@@ -17,13 +17,15 @@ void getSPList() {
             } else {
                 SPlist = SpRdata;
                 log::info("sp list downloaded, {} levels found!", SPlist["levels"].size());
+                if (sNotification) {Notification::create("StartPos list refreshed",NotificationIcon::Success)->show();}
             }
         }
     );
 }
 
 $on_mod(Loaded) {
-    getSPList();
+    getSPList(false);
+    ButtonSettingPressedEvent(Mod::get(),"refresh-sp-list").listen([](std::string_view buttonKey) {getSPList(true);}).leak();
 }
 
 class $modify(SPLevelInfoLayer,LevelInfoLayer) {
