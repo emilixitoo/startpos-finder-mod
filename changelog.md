@@ -1,3 +1,7 @@
+# 1.2.0
+- Added a button on the search page to see all accepted StartPos copies.
+- Refreshing the SP list now shows how many levels were added or removed.
+
 # 1.1.0
 - Added an info button on levels without an SP copy indicating that you can suggest one on the Discord Server.
 - Added a button in settings to refresh the SP list without restarting the game.
