@@ -57,11 +57,12 @@ class $modify(SPLevelInfoLayer,LevelInfoLayer) {
     }
 
     void onNSPInfoButton() {
-        FLAlertLayer::create(
+        createQuickPopup(
             "StartPos",
-            "test",
-            "OK"
-        )->show();
+            "This level doesn't have a StartPos copy yet, but you can suggest one on the <cl>Discord Server</c>",
+            "OK",
+            "Discord",[](FLAlertLayer* popup,bool ch2) {if (ch2) web::openLinkInBrowser("https://discord.gg/bYnU2q9jek");}
+        );
     }
 
     bool init(GJGameLevel* level, bool challenge) {
