@@ -1,5 +1,6 @@
 #include <Geode/Geode.hpp>
 #include <Geode/modify/LevelInfoLayer.hpp>
+#include <Geode/modify/LevelSearchLayer.hpp>
 #include <Geode/utils/web.hpp>
 
 using namespace geode::prelude;
@@ -116,6 +117,32 @@ class $modify(SPLevelInfoLayer,LevelInfoLayer) {
 
         leftmenu->addChild(SPbutton);
         leftmenu->updateLayout();
+        return true;
+    }
+};
+
+class $modify(SPLevelSearchLayer, LevelSearchLayer) {
+    void onSPListButton(CCObject* target) {
+        FLAlertLayer::create(
+            "StartPos",
+            "test",
+            "ok"
+        )->show();
+    }
+
+    bool init(int type) {
+        if (!LevelSearchLayer::init(type)) return false;
+
+        auto filtermenu = this->getChildByID("other-filter-menu");
+        if (!filtermenu) return true;
+
+        auto SPListButtonSprite = CircleButtonSprite::createWithSprite("sp.png"_spr);
+        SPListButtonSprite->setScale(0.8f);
+        auto SPListButton = CCMenuItemSpriteExtra::create(SPListButtonSprite,nullptr,this,menu_selector(SPLevelSearchLayer::onSPListButton));
+        SPListButton->setID("sp-list-button"_spr);
+
+        filtermenu->addChild(SPListButton);
+        filtermenu->updateLayout();
         return true;
     }
 };
