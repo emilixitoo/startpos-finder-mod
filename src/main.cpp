@@ -123,11 +123,21 @@ class $modify(SPLevelInfoLayer,LevelInfoLayer) {
 
 class $modify(SPLevelSearchLayer, LevelSearchLayer) {
     void onSPListButton(CCObject* target) {
-        FLAlertLayer::create(
-            "StartPos",
-            "test",
-            "ok"
-        )->show();
+        if (!SPlist.contains("levels")) {
+            Notification::create("Couldn't open the StartPos list",NotificationIcon::Warning)->show();
+            return;
+        }
+
+        std::string idslist = "";
+        for (auto& n : SPlist["levels"]) {
+            if (!n.contains("spID")) continue;
+            if (idslist!="") idslist += ",";
+            idslist+=std::to_string(n["spID"].asInt().unwrapOr(0));
+        }
+
+        auto search = GJSearchObject::create(SearchType::Type19,idslist);
+        auto scene = LevelBrowserLayer::scene(search);
+        switchToScene(scene);
     }
 
     bool init(int type) {
