@@ -56,6 +56,14 @@ class $modify(SPLevelInfoLayer,LevelInfoLayer) {
         )->show();
     }
 
+    void onNSPInfoButton() {
+        FLAlertLayer::create(
+            "StartPos",
+            "test",
+            "OK"
+        )->show();
+    }
+
     bool init(GJGameLevel* level, bool challenge) {
         if (!LevelInfoLayer::init(level, challenge)) return false;
         if (!SPlist.contains("levels")) return true;
@@ -95,6 +103,13 @@ class $modify(SPLevelInfoLayer,LevelInfoLayer) {
         SPbutton->setID("sp-button"_spr);
 
         SPbutton->setEnabled(hasSP);
+        if (!hasSP) {
+            auto nSPInfoButton = Button::createWithSpriteFrameName("GJ_infoIcon_001.png",[this](Button* sender){this->onNSPInfoButton();});
+            nSPInfoButton->setID("no-sp-info-button"_spr);
+            nSPInfoButton->setScale(0.5f);
+            nSPInfoButton->setPosition(SPbutton->getContentSize());
+            SPbutton->addChild(nSPInfoButton);
+        }
 
         leftmenu->addChild(SPbutton);
         leftmenu->updateLayout();
