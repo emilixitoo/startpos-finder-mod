@@ -25,7 +25,7 @@
 		"show-sp-list-button": {
 			"type": "bool",
 			"name": "Show StartPos list button",
-			"description": "Enables the button to see all StartPos copies on the search page",
+			"description": "Enables the button to see the most recent StartPos copies on the search page",
 			"default": true
 		},
 		"refresh-sp-list": {
