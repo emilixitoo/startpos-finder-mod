@@ -139,10 +139,13 @@ class $modify(SPLevelSearchLayer, LevelSearchLayer) {
         }
 
         std::string idslist = "";
+        int idCount = 0;
         for (auto& n : SPlist["levels"]) {
             if (!n.contains("spID")) continue;
+            if (idCount == 100) break;
             if (idslist!="") idslist += ",";
             idslist+=std::to_string(n["spID"].asInt().unwrapOr(0));
+            idCount++;
         }
 
         auto search = GJSearchObject::create(SearchType::Type19,idslist);

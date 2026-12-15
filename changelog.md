@@ -1,3 +1,6 @@
+# 1.2.1
+- The SP list is now limited to 100 levels, and shows the most recently accepted ones first.
+
 # 1.2.0
 - Added a button on the search page to see all accepted StartPos copies.
 - Refreshing the SP list now shows how many levels were added or removed.
