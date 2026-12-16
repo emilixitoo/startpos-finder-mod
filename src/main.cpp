@@ -107,8 +107,8 @@ class $modify(SPLevelInfoLayer,LevelInfoLayer) {
             leftmenu->updateLayout();
             return true;
         }
-        if (level->m_demon.value() == 0) {return true;}
         bool hasSP = SPlist["levels"].contains(std::to_string(currentLevelID));
+        if (!hasSP && level->m_demon.value() == 0) {return true;}
 
         auto SPbuttonSprite = CircleButtonSprite::createWithSprite(hasSP ? "sp.png"_spr:"spoff.png"_spr, 1.0f, hasSP ? CircleBaseColor::Green:CircleBaseColor::Gray);
         auto SPbutton = CCMenuItemSpriteExtra::create(
