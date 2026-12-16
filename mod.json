@@ -8,7 +8,7 @@
 	},
 	"id": "emilixito.startpos-finder",
 	"name": "StartPos Finder",
-	"version": "v1.2.1",
+	"version": "v1.2.2",
 	"developer": "Emilixito",
 	"description": "Easily find a 2.209 StartPos copy of a level",
 	"tags": ["enhancement", "online", "utility"],

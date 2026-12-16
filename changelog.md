@@ -1,3 +1,6 @@
+# 1.2.2
+- The SP button can now appear on non-demon levels only if they have an approved copy.
+
 # 1.2.1
 - The SP list is now limited to 100 levels, and shows the most recently accepted ones first.
 
