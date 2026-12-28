@@ -56,7 +56,21 @@ class $modify(SPLevelInfoLayer,LevelInfoLayer) {
         }
         auto spID = lvCInfo["spID"].asInt().unwrapOr(0);
 
-        auto search = GJSearchObject::create(SearchType::Search,std::to_string(spID));
+        bool showLvCopies = Mod::get()->getSettingValue<bool>("show-lv-copies");
+        bool showSpCopies = Mod::get()->getSettingValue<bool>("show-sp-copies");
+
+        std::string idslist = std::to_string(spID);
+        if (lvCInfo.contains("alts")) {
+            for (auto& alt : lvCInfo["alts"]) {
+                if (!alt.contains("spID") || !alt.contains("type")) continue;
+                auto type = alt["type"].asString().unwrapOr("");
+                if (type == "lv" && !showLvCopies) continue;
+                if (type == "sp" && !showSpCopies) continue;
+                idslist += "," + std::to_string(alt["spID"].asInt().unwrapOr(0));
+            }
+        }
+
+        auto search = GJSearchObject::create(SearchType::Type19,idslist);
         auto scene = LevelBrowserLayer::scene(search);
         switchToScene(scene);
     }
