@@ -8,7 +8,7 @@
 	},
 	"id": "emilixito.startpos-finder",
 	"name": "StartPos Finder",
-	"version": "v1.2.2",
+	"version": "v1.2.3",
 	"developer": "Emilixito",
 	"description": "Easily find a 2.209 StartPos copy of a level",
 	"tags": ["enhancement", "online", "utility"],
@@ -27,6 +27,12 @@
 			"name": "Show StartPos list button",
 			"description": "Enables the button to see the most recent StartPos copies on the search page",
 			"default": true
+		},
+		"show-original-levels": {
+			"type": "bool",
+			"name": "Show original levels on SP list",
+			"description": "The SP list button shows the original levels instead of their copies",
+			"default": false
 		},
 		"refresh-sp-list": {
 			"type": "button",

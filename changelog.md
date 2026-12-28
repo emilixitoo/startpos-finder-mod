@@ -1,3 +1,6 @@
+# 1.2.3
+- Added a setting to show the original levels on the SP list.
+
 # 1.2.2
 - The SP button can now appear on non-demon levels only if they have an approved copy.
 

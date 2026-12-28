@@ -140,11 +140,13 @@ class $modify(SPLevelSearchLayer, LevelSearchLayer) {
 
         std::string idslist = "";
         int idCount = 0;
+        bool showOriginalLevels = Mod::get()->getSettingValue<bool>("show-original-levels");
         for (auto& n : SPlist["levels"]) {
             if (!n.contains("spID")) continue;
             if (idCount == 100) break;
             if (idslist!="") idslist += ",";
-            idslist+=std::to_string(n["spID"].asInt().unwrapOr(0));
+            if (showOriginalLevels) idslist += n.getKey().value_or("0");
+            else idslist += std::to_string(n["spID"].asInt().unwrapOr(0));
             idCount++;
         }
 
