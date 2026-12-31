@@ -108,6 +108,17 @@ class $modify(SPLevelInfoLayer,LevelInfoLayer) {
                 suggestedBy = n["suggestedBy"].asString().unwrapOr("N/A");
                 break;
             }
+            if (n.contains("alts")) {
+                for (auto& alt : n["alts"]) {
+                    if (!alt.contains("spID") || !alt.contains("suggestedBy")) continue;
+                    auto altID = alt["spID"].asInt().unwrapOr(0);
+                    if (altID == currentLevelID) {
+                        suggestedBy = alt["suggestedBy"].asString().unwrapOr("N/A");
+                        break;
+                    }
+                }
+            }
+            if (suggestedBy != "") break;
         }
         auto leftmenu = this->getChildByID("left-side-menu");
         if (!leftmenu) return true;
