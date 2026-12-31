@@ -53,6 +53,12 @@
 			"buttons": {
 				"refresh": "Refresh SPs list"
 			}
+		},
+		"reviewer-mode": {
+			"type": "bool",
+			"name": "Enable reviewer mode",
+			"description": "Adds a button on every level to see its StartPos names and online option status",
+			"default": false
 		}
 	},
 	"dependencies": {
