@@ -5,7 +5,23 @@ using namespace geode::prelude;
 
 class $modify(ReviewerLevelInfoLayer, LevelInfoLayer) {
     void onReviewerButton(CCObject* target) {
-        MDPopup::create("StartPos", "test", "OK")->show();
+        std::string levelString = m_level->m_levelString;
+        
+        if (levelString.empty()) {
+            Notification::create("The level hasn't downloaded yet",NotificationIcon::Warning)->show();
+            return;
+        }
+
+        std::string levelData = ZipUtils::decompressString(levelString,false,0);
+
+        int spCount = 0;
+        auto pos = levelData.find(";1,31,");
+        while (pos != std::string::npos) {
+            spCount ++;
+            pos = levelData.find(";1,31,",pos+1);
+        }
+
+        MDPopup::create("StartPos", fmt::format("This level has {} StartPos", spCount), "OK")->show();
     }
 
     bool init(GJGameLevel* level, bool challenge) {
