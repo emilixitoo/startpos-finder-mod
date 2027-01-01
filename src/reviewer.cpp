@@ -1,5 +1,6 @@
 #include <Geode/Geode.hpp>
 #include <Geode/modify/LevelInfoLayer.hpp>
+#include <Geode/utils/base64.hpp>
 
 using namespace geode::prelude;
 
@@ -15,10 +16,19 @@ class $modify(ReviewerLevelInfoLayer, LevelInfoLayer) {
         std::string levelData = ZipUtils::decompressString(levelString,false,0);
 
         int spCount = 0;
-        auto pos = levelData.find(";1,31,");
-        while (pos != std::string::npos) {
+        for (auto& object : utils::string::split(levelData,";")) {
+            if (!object.starts_with("1,31,")) continue;
+
+            bool online = false;
+            std::string name = "";
+            auto values = utils::string::split(object,",");
+            for (size_t i=0; i+1 < values.size(); i+=2) {
+                if (values[i] == "kA50") online = values[i+1] == "1";
+                if (values[i] == "kA53") name = utils::base64::decodeString(values[i+1],utils::base64::Base64Variant::Normal).unwrapOr("");
+            }
+
+            log::info("name: '{}' online: {}",name,online);
             spCount ++;
-            pos = levelData.find(";1,31,",pos+1);
         }
 
         MDPopup::create("StartPos", fmt::format("This level has {} StartPos", spCount), "OK")->show();
