@@ -38,7 +38,6 @@ class $modify(ReviewerLevelInfoLayer, LevelInfoLayer) {
             startPositions.push_back({name,online,x});
         }
 
-        //the startpos in-game arent sorted by its x position, but ill do it like that here because is only for reviewers
         std::sort(startPositions.begin(),startPositions.end(),[](SPInfo const& a,SPInfo const& b) {return a.x < b.x;});
 
         std::string text = "";
