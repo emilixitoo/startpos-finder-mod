@@ -22,6 +22,10 @@
         ]
     },
 	"settings": {
+		"sp-list-title": {
+			"type": "title",
+			"name": "StartPos List"
+		},
 		"show-sp-list-button": {
 			"type": "bool",
 			"name": "Show StartPos list button",
@@ -33,6 +37,10 @@
 			"name": "Show original levels on SP list",
 			"description": "The SP list button shows the original levels instead of their copies",
 			"default": false
+		},
+		"more-copies-title": {
+			"type": "title",
+			"name": "More copies per level"
 		},
 		"show-lv-copies": {
 			"type": "bool",
@@ -46,6 +54,10 @@
 			"description": "Shows more copies of the same level, but with StartPos in different places",
 			"default": false
 		},
+		"refresh-title": {
+			"type": "title",
+			"name": "Refresh"
+		},
 		"refresh-sp-list": {
 			"type": "button",
 			"name": "Refresh SPs list",
@@ -53,6 +65,10 @@
 			"buttons": {
 				"refresh": "Refresh SPs list"
 			}
+		},
+		"reviewer-title": {
+			"type": "title",
+			"name": "Reviewer Mode"
 		},
 		"reviewer-mode": {
 			"type": "bool",
