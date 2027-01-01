@@ -60,7 +60,7 @@ class $modify(ReviewerLevelInfoLayer, LevelInfoLayer) {
         auto leftmenu = this->getChildByID("left-side-menu");
         if (!leftmenu) return true;
 
-        auto reviewerSprite = CCSprite::createWithSpriteFrameName("sideBtn_config_001.png");
+        auto reviewerSprite = CircleButtonSprite::createWithSprite("reviewer.png"_spr);
         auto reviewerButton = CCMenuItemSpriteExtra::create(reviewerSprite,nullptr,this,menu_selector(ReviewerLevelInfoLayer::onReviewerButton));
         reviewerButton->setID("review-button"_spr);
 
