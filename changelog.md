@@ -1,3 +1,9 @@
+# 1.3.0
+- The SP button can now show more than one copy per level (configurable!).
+- Added reviewer mode, which shows the name & online status of each StartPos for the reviewers.
+- Settings organized.
+- Textures updated.
+
 # 1.2.3
 - Added a setting to show the original levels on the SP list.
 
